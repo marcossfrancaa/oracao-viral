@@ -308,6 +308,8 @@ def main():
     a = ap.parse_args()
     global LINGUA_KOKORO
     cfg = json.load(open(os.path.join(RAIZ, "falas.json"), encoding="utf-8"))
+    import elenco                                   # elenco fixo do canal (opcional): voz de cada personagem
+    cfg = elenco.aplica_vozes(cfg, elenco.carrega(cfg, RAIZ))
     global LINGUA_GERAL
     LINGUA_GERAL = cfg.get("lingua", "pt")
     LINGUA_KOKORO = cfg.get("lingua_kokoro")

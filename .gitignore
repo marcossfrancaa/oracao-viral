@@ -24,3 +24,6 @@ pesquisa/
 **/imagens/*.jpg
 **/imagens/*.jpeg
 **/imagens/*.webp
+# elenco do canal: fica na pasta da pessoa, nunca no repositório
+elenco/
+elenco*.json

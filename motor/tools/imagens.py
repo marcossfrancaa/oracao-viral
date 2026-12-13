@@ -71,7 +71,9 @@ def escreve_prompts(cfg):
               ("Um bloco por cena. Gere cada imagem DEITADA (paisagem) e salve como imagens/<id>.png." if DEITADO else
                "Um bloco por cena. Gere cada imagem EM PÉ (retrato) e salve como imagens/<id>.png."), ""]
     for c in cfg["cenas"]:
-        linhas += [f"## {c['id']}" + (f" (mesmo rosto de {c['ref']})" if c.get("ref") else ""), "", "```", montar(c, cfg), "```", ""]
+        linhas += [f"## {c['id']}" + (f" (mesmo rosto de {c['ref']})" if c.get("ref") else
+                   f" (mesmo rosto da foto {os.path.basename(c['ref_arquivo'])} do elenco)" if c.get("ref_arquivo") else ""),
+                   "", "```", montar(c, cfg), "```", ""]
     p = os.path.join(RAIZ, "imagens", "PROMPTS.md")
     open(p, "w", encoding="utf-8").write("\n".join(linhas))
     return p
@@ -191,6 +193,10 @@ def main():
     a = ap.parse_args()
     carregar_env()
     cfg = json.load(open(os.path.join(RAIZ, "cenas.json"), encoding="utf-8"))
+    import elenco                                   # elenco fixo do canal (opcional): mesmo rosto e roupa em todo vídeo
+    falas = os.path.join(RAIZ, "falas.json")
+    fcfg = json.load(open(falas, encoding="utf-8")) if os.path.exists(falas) else {}
+    cfg = elenco.aplica_cenas(cfg, elenco.carrega({**fcfg, **cfg}, RAIZ), RAIZ)
     print("prompts:", escreve_prompts(cfg))
     prov = a.provedor
     if prov == "auto":
@@ -207,7 +213,7 @@ def main():
             continue
         if a.so and c["id"] not in a.so:
             continue
-        ref = os.path.join(RAIZ, "imagens", c["ref"] + ".png") if c.get("ref") else None
+        ref = os.path.join(RAIZ, "imagens", c["ref"] + ".png") if c.get("ref") else c.get("ref_arquivo")
         print(f"{c['id']}  {prov} ...", flush=True)
         if prov == "teste":
             teste(montar(c, cfg), saida, ref, semente=i + 1)

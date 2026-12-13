@@ -2,6 +2,10 @@
 
 A versão é a data (ano.mês.dia). Antes de cada vídeo, rode `python atualizar.py` (na pasta da skill): ele compara com o GitHub e mostra o que mudou aqui.
 
+## 2026.12.13.10
+- **Sempre o master na postagem** (regra de monetização): suba o vídeo do `render/` como saiu, 1080x1920 ou 1920x1080 a 60 quadros por segundo; nunca versão comprimida ou reduzida pra caber em limite de envio. Novo `confere_envio.py` confere com ffprobe resolução, quadros e metadados antes de postar ("PODE POSTAR" ou "NÃO POSTE"), e o `medir.py` ganhou a meta "qualidade master". Se a ferramenta de envio não aceitar o master, quem escolhe o arquivo é a pessoa.
+- **Personagem fixo do canal** (opcional): na primeira vez a skill pergunta se o canal tem uma pessoa fixa. Se tiver, cria um arquivo de elenco na pasta da pessoa, fora da skill (descrição visual em inglês, foto de referência do rosto, estilo, voz por motor, jeito de falar). O `imagens.py` põe a descrição no prompt das cenas dela e manda a foto de referência pra manter o mesmo rosto; o `voice.py` usa a voz guardada. A oração e as cenas continuam mudando. Formato em `referencias/elenco.md`.
+
 ## 2026.12.13.9
 - **Metadados limpos (passo fixo):** o `render.py` entrega todo vídeo e a capa/thumb sem nome de programa, data, codificador ou EXIF (`-map_metadata -1 -fflags +bitexact -flags:v +bitexact -flags:a +bitexact`, e o vídeo principal passa por uma limpeza no fim). Novo `limpa.py` pra limpar qualquer arquivo que saiu de outro jeito, e o `medir.py` ganhou a meta "metadados limpos" (confere com ffprobe).
 - **Pergunta de conteúdo alterado/sintético ao postar:** fica em **Não** por padrão; **Sim** só quando o vídeo parece real (voz clonada de pessoa real, cena realista, pessoa real dizendo o que não disse), como diz o YouTube. Imagem ilustrativa ou estilizada é Não; cena fotorrealista que passe por real é Sim.

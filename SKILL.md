@@ -10,7 +10,7 @@ Adaptação da skill `shorts-virais`. A diferença: aqui as cenas **são imagens
 Pastas:
 - `motor/` o que é igual em todo vídeo.
   - `film/film.py` monta cada quadro: imagem com movimento lento (Ken Burns), raios de luz, partículas, título no alto, legenda karaokê, palavra final e "siga".
-  - `tools/` `imagens.py` (gera as imagens), `voice.py`, `sound.py`, `shot.py`, `render.py`, `medir.py`, `outliers.py`, `seo.py` (pesquisa de SEO pra postar), `metricas.py`, `plataformas.py` (volume de cada plataforma), `amostra_voz.py` (amostra da voz pro Chatterbox a partir de um link ou vídeo).
+  - `tools/` `imagens.py` (gera as imagens), `voice.py`, `sound.py`, `shot.py`, `render.py`, `medir.py`, `outliers.py`, `seo.py` (pesquisa de SEO pra postar), `metricas.py`, `plataformas.py` (volume de cada plataforma), `amostra_voz.py` (amostra da voz pro Chatterbox a partir de um link ou vídeo), `limpa.py` (tira metadados), `confere_envio.py` (confere se é o master antes de postar), `elenco.py` (elenco fixo do canal).
 - `projetos/<nome>/` um vídeo: `falas.json` (roteiro e voz), `cenas.json` (imagens), e as saídas `imagens/`, `voz/`, `audio/`, `render/`. Exemplos: `salmo23-pt` (português) e `salmo23-en` (inglês).
 - `referencias/` formatos, idiomas, estilo visual, vozes, pesquisa de outliers, postagem com SEO, canal do YouTube, variação e semana em lote, monetização, métricas.
 - `atualizar.py`, `VERSAO`, `CHANGELOG.md`: a conferência de versão nova.
@@ -52,6 +52,7 @@ Numa mensagem só:
 8. **Um vídeo ou a semana?** Se for a semana (ou vários), faça o calendário em lote (abaixo).
 9. **Trilha**: feita em código pela skill (muda sozinha a cada vídeo) ou uma música que ela gerou numa IA de música (Suno, Udio, ElevenLabs Music...).
 10. **Mais canais**: se ela quer montar canais em outros idiomas com o mesmo tema (um canal por idioma). Só pergunte; não crie nada sem ela pedir.
+11. **Personagem fixo?** (só na primeira vez de cada canal) O canal tem uma pessoa que aparece em todo vídeo (quem ora, uma família, um pastor)? Se sim, crie o arquivo de elenco do canal (descrição visual fixa em inglês, foto de referência do rosto se tiver, estilo das imagens, voz por motor, jeito de falar) **na pasta dela, fora da skill** (ex.: `~/canais/<canal>/elenco.json`) e aponte cada vídeo pra ele com `"elenco"` no `falas.json`. Nos próximos vídeos, leia o elenco e não pergunte de novo. Se não, siga como sempre. Veja `referencias/elenco.md`.
 Mostre **roteiro e lista de cenas** e espere o ok antes de gerar voz, imagens e vídeo.
 
 ## Passo 0,5: analisar os vídeos já postados (obrigatório antes de cada vídeo)
@@ -85,7 +86,7 @@ Leia `referencias/vozes.md` (perfil "oração / fé") e `referencias/idiomas.md`
 - Ouça `voz/linhas/` e refaça só a fala que destoar (apague o arquivo dela e rode com `--reusar`).
 
 ## Passo 4: imagens feitas por IA (e conferidas por você)
-`cenas.json` tem o `estilo` (igual pra todas), os `personagens` (descrição fixa de cada pessoa, pra o rosto não mudar) e a lista de `cenas`: `linha` e `em` (em que fala e em que ponto dela a imagem entra), `prompt` em inglês, `mov` (zoom_in, zoom_out, pan_dir, pan_esq, sobe, desce), `quem` e `ref` (a cena com o rosto que deve ser repetido). Regras em `referencias/estilo-visual.md`.
+`cenas.json` tem o `estilo` (igual pra todas), os `personagens` (descrição fixa de cada pessoa, pra o rosto não mudar) e a lista de `cenas`: `linha` e `em` (em que fala e em que ponto dela a imagem entra), `prompt` em inglês, `mov` (zoom_in, zoom_out, pan_dir, pan_esq, sobe, desce), `quem` e `ref` (a cena com o rosto que deve ser repetido). Regras em `referencias/estilo-visual.md`. **Com elenco fixo**, a descrição de cada personagem do elenco (`visual`) entra sozinha no prompt das cenas em que ele está em `quem`, o estilo do canal também, e a foto de referência do elenco vai pras cenas sem `ref` (mesmo rosto de um vídeo pro outro). As cenas, a oração e a história continuam mudando a cada vídeo.
 
 Quem gera, nesta ordem:
 1. **Ferramenta de imagem conectada ao Claude** (ex.: ElevenLabs, Canva, outra): rode `python ../../motor/tools/imagens.py --provedor manual`, pegue cada prompt de `imagens/PROMPTS.md`, gere no formato do vídeo (em pé ou deitado: o cabeçalho do arquivo diz qual) e salve como `imagens/<id>.png`.
@@ -107,7 +108,7 @@ Pros dois formatos, gere as imagens de cada um num projeto separado (copie a pas
 ```
 python ../../motor/tools/sound.py    # efeitos suaves + trilha calma, voz bem acima, volume no padrão de cada plataforma
 python ../../motor/tools/shot.py     # folha: a CAPA (0 s) + 15 quadros. OLHE antes de renderizar
-python ../../motor/tools/render.py   # render/video_<plataforma>.mp4 (60 fps) + capa.png (--rapido pra conferir)
+python ../../motor/tools/render.py   # render/video_<plataforma>.mp4 (master: 1080x1920, 60 fps) + capa.png (--rapido só pra conferir, nunca pra postar)
 python ../../motor/tools/medir.py    # as metas do padrão (inclui metadados limpos)
 ```
 Vídeo deitado: `TELA=horizontal` na frente de `imagens.py`, `shot.py`, `render.py` e `medir.py` (ou `"tela": "horizontal"` no `falas.json`). Sai `video_<plataforma>_horizontal.mp4`, `capa_horizontal.png` e `thumb.jpg`.
@@ -135,6 +136,7 @@ Siga `referencias/postagem-seo.md`:
 - Acrescente a linha do vídeo em `aprendizados/historico-<canal>.md` (o próximo vídeo lê e não repete).
 - No YouTube, visibilidade **Pública** (nunca "Não listado": não entra no feed e não viraliza).
 - **Depois de postar**: entregue o primeiro comentário pronto (a pergunta do CTA, no idioma do canal, diferente a cada vídeo) e o checklist: comentar com a conta do canal, fixar o comentário, curtir o comentário, curtir o vídeo, pôr o vídeo na playlist do tema (a skill diz qual, ou entrega nome e descrição de uma nova se o tema não tiver) e responder os primeiros comentários (`referencias/postagem-seo.md`, seção 9).
+- **Sempre o arquivo master** (regra de monetização): suba o vídeo do `render/` como saiu, 1080x1920 em pé ou 1920x1080 deitado, a 60 quadros por segundo. Nunca suba versão comprimida, reduzida ou convertida pra caber em limite de envio de alguma ferramenta. Antes de postar, rode `python ../../motor/tools/confere_envio.py <arquivo>` (confere com ffprobe resolução, quadros e metadados) e só suba com "PODE POSTAR". Se a ferramenta de envio não aceitar o master, pare e diga: quem escolhe o arquivo é a pessoa.
 - **Não poste nada sozinho.** Quem posta é o dono do canal; se ele mandar a IA postar e ela tiver acesso, preencha todos os campos.
 
 ## Semana em lote (quando pedirem vários vídeos ou a semana)
