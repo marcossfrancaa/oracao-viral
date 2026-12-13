@@ -1,0 +1,167 @@
+{
+ "titulo": "Salmo 23 da manhã: o Senhor é o meu pastor",
+ "capa": "Salmo 23 da sua manhã",
+ "tela": "vertical",
+ "plataformas": ["tiktok", "youtube", "instagram"],
+ "nicho": "oracao",
+ "formato": "oração guiada",
+ "lingua": "pt-BR",
+ "lingua_kokoro": "pt-br",
+ "perfil_de_voz": "narrador caloroso e perto, como quem ora junto; calmo, com respiro; firme nas declarações; nunca apressado",
+ "vozes": {
+  "narr": {
+   "motor": "eleven",
+   "voice_id_env": "ELEVENLABS_VOICE_ID",
+   "modelo": "eleven_v3",
+   "ajustes": {
+    "stability": 0.5,
+    "similarity_boost": 0.85,
+    "style": 0.3,
+    "use_speaker_boost": true,
+    "speed": 0.92
+   },
+   "reserva": {
+    "motor": "kokoro",
+    "voz": "pm_santa",
+    "velocidade": 0.84
+   }
+  }
+ },
+ "linhas": [
+  {
+   "id": 1,
+   "quem": "narr",
+   "fala": "[warm, gentle] Bom dia. Se este vídeo chegou até você agora... não foi por acaso.",
+   "legenda": "Bom dia. Se este vídeo chegou até você agora, não foi por acaso",
+   "pausa": 0.35,
+   "titulo": "BOM DIA"
+  },
+  {
+   "quem": "narr",
+   "pausa": 0.25,
+   "id": 13,
+   "fala": "[softly] Para tudo por um minuto... e respira.",
+   "legenda": "Para tudo por um minuto e respira"
+  },
+  {
+   "id": 2,
+   "quem": "narr",
+   "fala": "[reverent] Ore comigo o Salmo vinte e três.",
+   "legenda": "Ore comigo o Salmo 23",
+   "pausa": 0.35,
+   "titulo": "SALMO 23"
+  },
+  {
+   "id": 3,
+   "quem": "narr",
+   "fala": "[calm, reverent] O Senhor é o meu pastor... nada me faltará.",
+   "legenda": "O Senhor é o meu pastor, nada me faltará",
+   "pausa": 0.35,
+   "titulo": "NADA ME FALTARÁ"
+  },
+  {
+   "id": 4,
+   "quem": "narr",
+   "fala": "[softly] Ele me faz descansar em pastos verdes... e me guia por águas tranquilas.",
+   "legenda": "Ele me faz descansar em pastos verdes e me guia por águas tranquilas",
+   "pausa": 0.25
+  },
+  {
+   "id": 5,
+   "quem": "narr",
+   "fala": "[warm] Ele renova as minhas forças.",
+   "legenda": "Ele renova as minhas forças",
+   "pausa": 0.25
+  },
+  {
+   "quem": "narr",
+   "pausa": 0.25,
+   "id": 14,
+   "fala": "[warm] Ele me guia pelo caminho certo... por amor do Seu nome.",
+   "legenda": "Ele me guia pelo caminho certo por amor do Seu nome"
+  },
+  {
+   "id": 6,
+   "quem": "narr",
+   "fala": "[firm, trusting] Ainda que eu ande pelo vale da sombra da morte... não temerei mal nenhum.",
+   "legenda": "Ainda que eu ande pelo vale da sombra da morte, não temerei mal nenhum",
+   "pausa": 0.35,
+   "titulo": "NÃO TEMEREI"
+  },
+  {
+   "id": 7,
+   "quem": "narr",
+   "fala": "[warm, moved] Porque Tu estás comigo.",
+   "legenda": "Porque Tu estás comigo",
+   "pausa": 0.25
+  },
+  {
+   "quem": "narr",
+   "pausa": 0.25,
+   "id": 15,
+   "fala": "[softly, comforted] A Tua vara e o Teu cajado... me consolam.",
+   "legenda": "A Tua vara e o Teu cajado me consolam"
+  },
+  {
+   "id": 8,
+   "quem": "narr",
+   "fala": "[tender] Senhor, cuida hoje da minha casa... da minha família... do meu trabalho.",
+   "legenda": "Senhor, cuida hoje da minha casa, da minha família, do meu trabalho",
+   "pausa": 0.35,
+   "titulo": "CUIDA DA MINHA CASA"
+  },
+  {
+   "id": 9,
+   "quem": "narr",
+   "fala": "[emotional] Onde faltar, multiplica. Onde doer, cura. Onde houver medo... coloca a Tua paz.",
+   "legenda": "Onde faltar, multiplica. Onde doer, cura. Onde houver medo, coloca a Tua paz",
+   "pausa": 0.25
+  },
+  {
+   "id": 10,
+   "quem": "narr",
+   "fala": "[confident, warm] A bondade e a misericórdia vão me seguir... todos os dias da minha vida.",
+   "legenda": "A bondade e a misericórdia vão me seguir todos os dias da minha vida",
+   "pausa": 0.35,
+   "titulo": "TODOS OS DIAS"
+  },
+  {
+   "quem": "narr",
+   "pausa": 0.25,
+   "id": 16,
+   "fala": "[reverent] E eu vou habitar na casa do Senhor... para sempre.",
+   "legenda": "E eu vou habitar na casa do Senhor para sempre"
+  },
+  {
+   "id": 11,
+   "quem": "narr",
+   "fala": "[joyful, warm] Eu creio... e declaro: hoje é um dia de vitória.",
+   "legenda": "Eu creio e declaro: hoje é um dia de vitória",
+   "pausa": 0.35,
+   "titulo": "EU CREIO",
+   "velocidade": 0.8
+  },
+  {
+   "id": 12,
+   "quem": "narr",
+   "fala": "[warm, inviting] Se você recebe essa oração... escreva amém.",
+   "legenda": "Se você recebe essa oração, escreva AMÉM",
+   "pausa": 0.35,
+   "titulo": "AMÉM"
+  }
+ ],
+ "final": {
+  "palavra": "AMÉM",
+  "siga": "SIGA PRA ORAR",
+  "canal": "TODA MANHÃ",
+  "respiro": 1.6
+ },
+ "musica": "calma",
+ "cores": {
+  "destaque": "#FFD400"
+ },
+ "ritmo": {
+  "palavras_por_s_max": 3.3,
+  "nota": "oração: calma e com respiro; acima de 3,3 palavras/s soa apressado"
+ }
+}

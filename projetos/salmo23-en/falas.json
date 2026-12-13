@@ -1,0 +1,172 @@
+{
+ "titulo": "Psalm 23 Morning Prayer: The Lord Is My Shepherd",
+ "capa": "Psalm 23 for your morning",
+ "tela": "vertical",
+ "plataformas": ["tiktok", "youtube", "instagram"],
+ "nicho": "oracao",
+ "formato": "oração guiada",
+ "lingua": "en-US",
+ "lingua_kokoro": "en-us",
+ "perfil_de_voz": "warm, close narrator praying alongside the viewer; calm, with breaths; firm on declarations; never rushed",
+ "vozes": {
+  "narr": {
+   "motor": "eleven",
+   "voice_id_env": "ELEVENLABS_VOICE_ID",
+   "modelo": "eleven_v3",
+   "ajustes": {
+    "stability": 0.5,
+    "similarity_boost": 0.85,
+    "style": 0.3,
+    "use_speaker_boost": true,
+    "speed": 0.92
+   },
+   "reserva": {
+    "motor": "kokoro",
+    "voz": "am_michael",
+    "velocidade": 0.92
+   }
+  }
+ },
+ "linhas": [
+  {
+   "id": 1,
+   "quem": "narr",
+   "fala": "[warm, gentle] Good morning. If this prayer found you... it's not by accident.",
+   "legenda": "Good morning. If this prayer found you, it's not by accident",
+   "pausa": 0.35,
+   "titulo": "GOOD MORNING"
+  },
+  {
+   "quem": "narr",
+   "pausa": 0.25,
+   "id": 13,
+   "fala": "[softly] Stop for just one minute... and breathe.",
+   "legenda": "Stop for just one minute and breathe"
+  },
+  {
+   "id": 2,
+   "quem": "narr",
+   "fala": "[reverent] Pray Psalm twenty-three with me.",
+   "legenda": "Pray Psalm twenty-three with me",
+   "pausa": 0.35,
+   "titulo": "PSALM 23"
+  },
+  {
+   "id": 3,
+   "quem": "narr",
+   "fala": "[calm, reverent] The Lord is my shepherd... I shall not want.",
+   "legenda": "The Lord is my shepherd, I shall not want",
+   "pausa": 0.35,
+   "titulo": "I SHALL NOT WANT",
+   "velocidade": 0.82
+  },
+  {
+   "id": 4,
+   "quem": "narr",
+   "fala": "[softly] He maketh me to lie down in green pastures... he leadeth me beside the still waters.",
+   "legenda": "He maketh me to lie down in green pastures, he leadeth me beside the still waters",
+   "pausa": 0.25
+  },
+  {
+   "id": 5,
+   "quem": "narr",
+   "fala": "[warm] He restoreth my soul.",
+   "legenda": "He restoreth my soul",
+   "pausa": 0.25
+  },
+  {
+   "quem": "narr",
+   "pausa": 0.25,
+   "id": 14,
+   "fala": "[warm] He leadeth me in the paths of righteousness... for his name's sake.",
+   "legenda": "He leadeth me in the paths of righteousness for his name's sake",
+   "velocidade": 0.82
+  },
+  {
+   "id": 6,
+   "quem": "narr",
+   "fala": "[firm, trusting] Yea, though I walk through the valley of the shadow of death... I will fear no evil.",
+   "legenda": "Yea, though I walk through the valley of the shadow of death, I will fear no evil",
+   "pausa": 0.35,
+   "titulo": "I WILL FEAR NO EVIL",
+   "velocidade": 0.82
+  },
+  {
+   "id": 7,
+   "quem": "narr",
+   "fala": "[warm, moved] For thou art with me.",
+   "legenda": "For thou art with me",
+   "pausa": 0.25
+  },
+  {
+   "quem": "narr",
+   "pausa": 0.25,
+   "id": 15,
+   "fala": "[softly, comforted] Thy rod and thy staff... they comfort me.",
+   "legenda": "Thy rod and thy staff, they comfort me",
+   "velocidade": 0.82
+  },
+  {
+   "id": 8,
+   "quem": "narr",
+   "fala": "[tender] Lord, watch over my home today... my family... my work.",
+   "legenda": "Lord, watch over my home today, my family, my work",
+   "pausa": 0.35,
+   "titulo": "PROTECT MY HOME"
+  },
+  {
+   "id": 9,
+   "quem": "narr",
+   "fala": "[emotional] Where there is pain, heal. Where there is fear... bring your peace.",
+   "legenda": "Where there is pain, heal. Where there is fear, bring your peace",
+   "pausa": 0.25,
+   "velocidade": 0.84
+  },
+  {
+   "id": 10,
+   "quem": "narr",
+   "fala": "[confident, warm] Surely goodness and mercy shall follow me... all the days of my life.",
+   "legenda": "Surely goodness and mercy shall follow me all the days of my life",
+   "pausa": 0.35,
+   "titulo": "ALL MY DAYS"
+  },
+  {
+   "quem": "narr",
+   "pausa": 0.25,
+   "id": 16,
+   "fala": "[reverent] And I will dwell in the house of the Lord... forever.",
+   "legenda": "And I will dwell in the house of the Lord forever",
+   "velocidade": 0.82
+  },
+  {
+   "id": 11,
+   "quem": "narr",
+   "fala": "[joyful, warm] I believe... and I declare: today is a day of victory.",
+   "legenda": "I believe and I declare: today is a day of victory",
+   "pausa": 0.35,
+   "titulo": "I BELIEVE"
+  },
+  {
+   "id": 12,
+   "quem": "narr",
+   "fala": "[warm, inviting] If you receive this prayer... type amen.",
+   "legenda": "If you receive this prayer, type amen",
+   "pausa": 0.35,
+   "titulo": "AMEN"
+  }
+ ],
+ "final": {
+  "palavra": "AMEN",
+  "siga": "FOLLOW TO PRAY",
+  "canal": "EVERY MORNING",
+  "respiro": 1.6
+ },
+ "musica": "calma",
+ "cores": {
+  "destaque": "#FFD400"
+ },
+ "ritmo": {
+  "palavras_por_s_max": 3.3,
+  "nota": "prayer: calm and breathing; above 3.3 words/s sounds rushed"
+ }
+}

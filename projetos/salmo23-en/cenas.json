@@ -1,0 +1,233 @@
+{
+ "estilo": "Cinematic photorealistic photograph, golden hour sunlight, soft volumetric god rays, warm amber and soft teal color grade, light mist, shallow depth of field, peaceful and reverent mood, high detail, main subject centered with empty space at the top",
+ "personagens": {
+  "homem": "The man is Brazilian, in his late 30s, short dark hair, trimmed beard, light brown skin, wearing a blue plaid shirt and jeans",
+  "familia": "The family is Brazilian: a father in his late 30s with short dark hair, trimmed beard and a blue plaid shirt; a mother in her 30s with long wavy brown hair and a beige cardigan; a girl about 9 in a pink sweater; a boy about 12 in a navy hoodie"
+ },
+ "cenas": [
+  {
+   "id": "c01",
+   "linha": 1,
+   "em": 0.0,
+   "prompt": "A vast mountain valley at sunrise, sunlight bursting through clouds over misty peaks",
+   "mov": "zoom_in"
+  },
+  {
+   "id": "c02",
+   "linha": 1,
+   "em": 0.5,
+   "prompt": "Close-up of a man's hands resting on a wooden table beside a window at dawn, a steaming cup of coffee, soft morning light",
+   "mov": "zoom_in"
+  },
+  {
+   "id": "c03",
+   "linha": 2,
+   "em": 0.0,
+   "prompt": "An open Bible on a rustic wooden table, morning sunlight falling across the pages, dust floating in the light, pages blurred and unreadable",
+   "mov": "zoom_out"
+  },
+  {
+   "id": "c04",
+   "linha": 3,
+   "em": 0.0,
+   "prompt": "A shepherd in simple robes walking with a flock of white sheep on a golden hillside at sunrise, seen from behind",
+   "mov": "pan_dir"
+  },
+  {
+   "id": "c05",
+   "linha": 3,
+   "em": 0.55,
+   "prompt": "A gentle white lamb resting in soft green grass bathed in golden light",
+   "mov": "zoom_in"
+  },
+  {
+   "id": "c06",
+   "linha": 4,
+   "em": 0.0,
+   "prompt": "Green pastures with wildflowers beside a calm crystal stream at sunrise, mist over the water",
+   "mov": "pan_esq"
+  },
+  {
+   "id": "c07",
+   "linha": 4,
+   "em": 0.5,
+   "prompt": "A still lake reflecting the golden sky and mountains at dawn, calm water",
+   "mov": "zoom_out"
+  },
+  {
+   "id": "c08",
+   "linha": 5,
+   "em": 0.0,
+   "prompt": "The man standing on a hilltop with his arms open toward the rising sun, seen from behind",
+   "mov": "sobe",
+   "quem": [
+    "homem"
+   ]
+  },
+  {
+   "id": "c09",
+   "linha": 6,
+   "em": 0.0,
+   "prompt": "A narrow path through a dark misty valley between tall cliffs, a beam of light shining on the path ahead",
+   "mov": "desce"
+  },
+  {
+   "id": "c10",
+   "linha": 6,
+   "em": 0.5,
+   "prompt": "The man walking alone on that path toward a bright light at the end of the valley, seen from behind",
+   "mov": "zoom_in",
+   "quem": [
+    "homem"
+   ],
+   "ref": "c08"
+  },
+  {
+   "id": "c11",
+   "linha": 7,
+   "em": 0.0,
+   "prompt": "A luminous angel with large white wings standing protectively in front of a family home at dawn",
+   "mov": "zoom_in"
+  },
+  {
+   "id": "c12",
+   "linha": 8,
+   "em": 0.0,
+   "prompt": "A cozy family home with a small garden and flowers at sunrise, warm light in the windows",
+   "mov": "pan_dir"
+  },
+  {
+   "id": "c13",
+   "linha": 8,
+   "em": 0.55,
+   "prompt": "The family praying together holding hands at the front door of their home, eyes closed, soft golden light",
+   "mov": "zoom_in",
+   "quem": [
+    "familia"
+   ]
+  },
+  {
+   "id": "c14",
+   "linha": 9,
+   "em": 0.0,
+   "prompt": "A simple kitchen table with bread, fruit and a coffee pot, morning sunlight through the window",
+   "mov": "zoom_in"
+  },
+  {
+   "id": "c15",
+   "linha": 9,
+   "em": 0.35,
+   "prompt": "The mother gently hugging her daughter, both with eyes closed, warm sunlight",
+   "mov": "zoom_out",
+   "quem": [
+    "familia"
+   ],
+   "ref": "c13"
+  },
+  {
+   "id": "c16",
+   "linha": 9,
+   "em": 0.7,
+   "prompt": "A calm sea at sunrise after a storm, clouds parting and rays of light on the water",
+   "mov": "zoom_out"
+  },
+  {
+   "id": "c17",
+   "linha": 10,
+   "em": 0.0,
+   "prompt": "A long winding country road through golden fields at sunrise, stretching to the horizon",
+   "mov": "sobe"
+  },
+  {
+   "id": "c18",
+   "linha": 10,
+   "em": 0.55,
+   "prompt": "The family walking together on a country road holding hands, seen from behind, golden hour",
+   "mov": "zoom_in",
+   "quem": [
+    "familia"
+   ],
+   "ref": "c13"
+  },
+  {
+   "id": "c19",
+   "linha": 11,
+   "em": 0.0,
+   "prompt": "The man raising his arms in victory on a mountain summit above the clouds at sunrise",
+   "mov": "zoom_out",
+   "quem": [
+    "homem"
+   ],
+   "ref": "c08"
+  },
+  {
+   "id": "c20",
+   "linha": 12,
+   "em": 0.0,
+   "prompt": "A wooden cross on top of a hill above a sea of clouds at sunrise, rays of light",
+   "mov": "zoom_in"
+  },
+  {
+   "id": "c21",
+   "linha": 12,
+   "em": 0.6,
+   "prompt": "The family hugging together on a mountain overlook at sunrise, seen from behind, warm light",
+   "mov": "zoom_in",
+   "quem": [
+    "familia"
+   ],
+   "ref": "c13"
+  },
+  {
+   "id": "c22",
+   "linha": 13,
+   "em": 0.0,
+   "prompt": "A person sitting quietly on a rock watching the sunrise over a calm sea, silhouette, peaceful",
+   "mov": "zoom_in"
+  },
+  {
+   "id": "c23",
+   "linha": 14,
+   "em": 0.0,
+   "prompt": "A stone path winding through a green forest with sunbeams falling between the trees",
+   "mov": "sobe"
+  },
+  {
+   "id": "c24",
+   "linha": 15,
+   "em": 0.0,
+   "prompt": "Close-up of a wooden shepherd's staff held in a strong hand, sheep blurred in the background, golden backlight",
+   "mov": "zoom_in"
+  },
+  {
+   "id": "c25",
+   "linha": 16,
+   "em": 0.0,
+   "prompt": "A small white chapel on a green hill at sunrise, flowers around, light rays from the sky",
+   "mov": "zoom_out"
+  },
+  {
+   "id": "c27",
+   "linha": 14,
+   "em": 0.5,
+   "prompt": "Footprints on a sandy path leading toward the rising sun, soft golden light",
+   "mov": "zoom_in"
+  },
+  {
+   "id": "c26",
+   "linha": 11,
+   "em": 0.55,
+   "mov": "zoom_in",
+   "quem": "homem",
+   "ref": "c08",
+   "prompt": "The man standing at the open door of the family home at sunrise, smiling with quiet confidence, warm light flooding the doorway, a small garden with flowers in front"
+  },
+  {
+   "id": "c28",
+   "linha": 16,
+   "em": 0.5,
+   "mov": "zoom_out",
+   "prompt": "Warm golden light pouring through the open wooden doors of a small white chapel on a green hill, soft mist, sunrise behind it"
+  }
+ ]
+}
