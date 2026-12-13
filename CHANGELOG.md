@@ -2,6 +2,10 @@
 
 A versão é a data (ano.mês.dia). Antes de cada vídeo, rode `python atualizar.py` (na pasta da skill): ele compara com o GitHub e mostra o que mudou aqui.
 
+## 2026.12.13.9
+- **Metadados limpos (passo fixo):** o `render.py` entrega todo vídeo e a capa/thumb sem nome de programa, data, codificador ou EXIF (`-map_metadata -1 -fflags +bitexact -flags:v +bitexact -flags:a +bitexact`, e o vídeo principal passa por uma limpeza no fim). Novo `limpa.py` pra limpar qualquer arquivo que saiu de outro jeito, e o `medir.py` ganhou a meta "metadados limpos" (confere com ffprobe).
+- **Pergunta de conteúdo alterado/sintético ao postar:** fica em **Não** por padrão; **Sim** só quando o vídeo parece real (voz clonada de pessoa real, cena realista, pessoa real dizendo o que não disse), como diz o YouTube. Imagem ilustrativa ou estilizada é Não; cena fotorrealista que passe por real é Sim.
+
 ## 2026.12.13.8
 
 - Voz em inglês (ou outro idioma): a Kokoro lia sempre com pronúncia de português. Agora segue a `"lingua"` do roteiro e avisa se a voz escolhida for de outro idioma.
