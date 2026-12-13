@@ -21,7 +21,7 @@ Pastas:
 ## Antes de tudo: a skill está na versão nova?
 Ela é atualizada sempre. **Antes de cada vídeo**, na pasta da skill, rode `python atualizar.py`.
 - "TEM VERSÃO NOVA": rode `python atualizar.py --atualiza`, conte à pessoa em uma linha o que mudou (sai na tela, do `CHANGELOG.md`) e **leia este SKILL.md de novo**, porque as regras podem ter mudado.
-- Sem internet ou sem acesso: siga com a versão que tem e avise.
+- Sem internet ou sem acesso (ou se a atualização der qualquer erro): **não trave e não vá conferir na mão**. Avise numa linha ("não consegui checar atualização, sigo com a versão X") e siga com a versão que tem.
 - Se a pasta não puder ser gravada (skill instalada só pra leitura), diga que tem versão nova e que a pessoa baixa de novo do GitHub.
 Versão desta pasta: arquivo `VERSAO`.
 
@@ -58,7 +58,7 @@ Mostre **roteiro e lista de cenas** e espere o ok antes de gerar voz, imagens e 
 Antes de pesquisar e escrever qualquer vídeo novo, olhe o que já foi postado no canal. É assim que o próximo sai melhor pra aquele nicho e aquele público. Nunca pule quando o canal já tem vídeo postado.
 1. **Quais vídeos**: os postados há **mais de 48 h** (antes disso os números ainda mudam). Os mais novos que 48 h só entram na lista "esperando".
 2. **Se a IA estiver logada no canal** (YouTube Studio, TikTok Studio, Instagram, Facebook, Kwai) ou tiver a API com as credenciais da pessoa: abra cada vídeo e leia os gráficos. No YouTube: curva de retenção, "continuaram assistindo" (assistiram x deslizaram), duração média, views, taxa de cliques da capa, de onde veio o público, curtidas, comentários, compartilhamentos, inscritos ganhos. No TikTok e nos outros: retenção, tempo médio, % que viu até o fim, de onde veio. Com a API: `python ../../motor/tools/metricas.py --canal` mostra o painel de todos de uma vez, e `--api ID_DO_VIDEO` (de dentro da pasta do vídeo) liga cada queda da curva à fala e à cena.
-3. **Se não estiver logada**: peça à pessoa, numa mensagem só, os prints da aba de análise dos vídeos postados há mais de 48 h (ou o CSV). Veja `referencias/metricas.md`. Se ela não quiser mandar, siga e diga que o vídeo vai sem a análise.
+3. **Se não estiver logada**: se a pessoa já mandou os prints da aba de análise (ou o CSV) junto do pedido, use (veja `referencias/metricas.md`). **Se não mandou, ou se o pedido é um teste, não pare pra perguntar**: diga numa linha "Este vai sem a análise das métricas; quando quiser, me mande os prints dos vídeos com mais de 48 h" e siga direto pro roteiro.
 4. **O que tirar**: o vídeo que foi melhor (repita a estrutura dele com outra situação), o pior (não repita gancho, capa e tema), o segundo em que a curva cai em cada um, e o que os comentários pedem. Anote em `aprendizados/<nicho>.md` e na linha do vídeo em `aprendizados/historico-<canal>.md`.
 5. **Mostre à pessoa em 3 a 5 linhas** o que os números dizem e o que vai mudar no próximo vídeo, junto com o roteiro.
 Canal sem nenhum vídeo postado (ou todos com menos de 48 h): diga isso numa linha e siga.
@@ -81,7 +81,7 @@ Escolha o formato em `referencias/formatos.md` **pelo pedido da pessoa e pelo qu
 
 ## Passo 3: voz com emoção
 Leia `referencias/vozes.md` (perfil "oração / fé") e `referencias/idiomas.md` (voz por idioma).
-- `python ../../motor/tools/voice.py`. Motores: `eleven` (ElevenLabs), `chatterbox` (voz da pessoa clonada grátis no PC, 23 idiomas, emoção por fala; veja `referencias/vozes.md`), `kokoro` (grátis, `lingua_kokoro` no `falas.json`) ou `edge` (mais de 100 idiomas). Sem a chave ou sem o Chatterbox instalado, usa a `reserva`.
+- `python ../../motor/tools/voice.py`. Motores: `eleven` (ElevenLabs), `chatterbox` (voz da pessoa clonada grátis no PC, 23 idiomas, emoção por fala; veja `referencias/vozes.md`), `kokoro` (grátis; lê no idioma da `"lingua"` do `falas.json` e avisa se a voz for de outro idioma: em inglês `am_adam`, `af_heart`; em português `pm_alex`, `pf_dora`; `lingua_kokoro` força outro) ou `edge` (mais de 100 idiomas). Sem a chave ou sem o Chatterbox instalado, usa a `reserva`.
 - Ouça `voz/linhas/` e refaça só a fala que destoar (apague o arquivo dela e rode com `--reusar`).
 
 ## Passo 4: imagens feitas por IA (e conferidas por você)
@@ -126,14 +126,14 @@ Só entregue com tudo OK.
 ## Passo 6: postagem com SEO (todo vídeo)
 Siga `referencias/postagem-seo.md`:
 - Pesquise: `python ../../motor/tools/seo.py "termo" --pais BR --idioma pt` (no idioma e país de cada público). Mostra o que as pessoas digitam na busca e, com `YOUTUBE_API_KEY`, as tags dos vídeos que bombam.
-- Título com a palavra-chave no começo + curiosidade (um por plataforma), descrição com SEO, 10 a 15 tags do YouTube pesquisadas e **no máximo 5 hashtags** (no YouTube: 1 ou 2 fixas do nicho + 1 que muda a cada vídeo). Nada repetido do vídeo anterior.
+- Título com a palavra-chave no começo + curiosidade (um por plataforma), descrição com SEO, 10 a 15 tags do YouTube pesquisadas e **no máximo 5 hashtags** (no YouTube: 1 ou 2 fixas do nicho + 1 que muda a cada vídeo), todas específicas do formato (nada de #shorts, #funny, #viral). Título = gancho + o termo que as pessoas buscam. Tags só do que está no vídeo. Responda sempre a pergunta de conteúdo alterado/IA. Nada repetido do vídeo anterior.
 - Use o que o Passo 0,5 mostrou: o tipo de título e de capa que teve mais cliques, e o horário em que aquele público mais assiste (YouTube Studio > Público > "Quando seus espectadores estão no YouTube").
 - Capa: `render/capa.png` (o primeiro quadro); deitado, suba `render/thumb.jpg` como miniatura.
 - Marque conteúdo feito com IA quando a imagem parecer real (veja `referencias/monetizacao.md`).
 - Entregue o **pacote de postagem**: um bloco de código por item (título, descrição, tags, legenda de cada plataforma).
 - Acrescente a linha do vídeo em `aprendizados/historico-<canal>.md` (o próximo vídeo lê e não repete).
 - No YouTube, visibilidade **Pública** (nunca "Não listado": não entra no feed e não viraliza).
-- **Depois de postar**: entregue o primeiro comentário pronto (a pergunta do CTA, no idioma do canal, diferente a cada vídeo) e o checklist: comentar com a conta do canal, fixar o comentário, curtir o comentário, curtir o vídeo e responder os primeiros comentários (`referencias/postagem-seo.md`, seção 9).
+- **Depois de postar**: entregue o primeiro comentário pronto (a pergunta do CTA, no idioma do canal, diferente a cada vídeo) e o checklist: comentar com a conta do canal, fixar o comentário, curtir o comentário, curtir o vídeo, pôr o vídeo na playlist do tema (a skill diz qual, ou entrega nome e descrição de uma nova se o tema não tiver) e responder os primeiros comentários (`referencias/postagem-seo.md`, seção 9).
 - **Não poste nada sozinho.** Quem posta é o dono do canal; se ele mandar a IA postar e ela tiver acesso, preencha todos os campos.
 
 ## Semana em lote (quando pedirem vários vídeos ou a semana)

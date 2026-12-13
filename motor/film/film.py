@@ -198,6 +198,55 @@ def _limpa(w):
     return w.replace("...", "").replace("*", "").strip()
 
 
+# palavras que nunca ficam sozinhas no fim da linha: artigos, preposições, conjunções e números
+GRUDA = set("""a o as os um uma uns umas e ou de do da dos das no na nos nas em ao à com por pra pro sem que se
+sua seu suas seus minha meu minhas meus nossa nosso tua teu
+the a an and or of to in on at for with by from my your his her our their is no not
+el la los las un una y del al en con para por mi tu su le les des du et pour avec""".split())
+
+
+def _gruda(w):
+    p = w.lower().strip(".,!?:;\"'")
+    return p in GRUDA or p.isdigit() or (len(p) == 1 and p.isalpha())
+
+
+def quebra(pal, mede, larg_max, max_linhas=3):
+    """Quebra um título em até 3 linhas por GRUPO DE SENTIDO ("3 GUYS. 1 LOCKED DOOR." vira
+    "3 GUYS" / "1 LOCKED DOOR"). Cada jeito de quebrar ganha pontos contra: número, artigo ou
+    preposição no fim da linha, cortar um grupo no meio quando a frase tem pontuação,
+    precisar diminuir a letra, linha a mais, palavra curta sozinha e linhas desiguais."""
+    from itertools import combinations
+    n = len(pal)
+    tem_pont = any(w[-1] in ".,!?:;" for w in pal[:-1])
+    melhor = None
+    for nl in range(1, min(max_linhas, n) + 1):
+        for cortes in combinations(range(1, n), nl - 1):
+            lim = (0,) + cortes + (n,)
+            linhas = [pal[lim[i]:lim[i + 1]] for i in range(nl)]
+            ws = [mede(" ".join(li)) for li in linhas]
+            pena = 0.0
+            for i, li in enumerate(linhas[:-1]):
+                fecha_num = (li[-1].strip(".,!?:;").isdigit() and len(li) > 1
+                             and li[-2][-1] not in ".,!?:;" and not _gruda(li[-2]))  # "SALMO 23" fecha o grupo
+                if _gruda(li[-1]) and not fecha_num:
+                    pena += 1000
+                elif fecha_num and not _gruda(linhas[i + 1][0]):
+                    pena += 400                      # "ORE 3 / VEZES": talvez o número fosse da palavra seguinte
+                if tem_pont and li[-1][-1] not in ".,!?:;":
+                    pena += 500
+            for a, b in zip(linhas, linhas[1:]):
+                if b[0].strip(".,!?:;").isdigit() and a[-1][-1] not in ".,!?:;":
+                    pena += 800                      # número fica com a palavra de antes ("SALMO 23")
+            pena += sum(500 for li in linhas for w in li[:-1] if w[-1] in ".!?:;")
+            pena += max(0.0, max(ws) / larg_max - 1) * 500
+            pena += (nl - 1) * 40
+            pena += sum(300 for li in linhas if nl > 1 and len(li) == 1 and len(li[0].strip(".,!?:;")) <= 5)
+            pena += (max(ws) - min(ws)) / larg_max * 60
+            if melhor is None or pena < melhor[0]:
+                melhor = (pena, [" ".join(li) for li in linhas])
+    return melhor[1]
+
+
 class Filme:
     def __init__(self, timeline=None):
         tl = json.load(open(timeline or os.path.join(RAIZ, "voz", "timeline.json"), encoding="utf-8"))
@@ -327,16 +376,25 @@ class Filme:
         if not cur or t >= self.r.cta[0]:          # no final quem aparece é o cartão do AMÉM
             return
         t0, txt = cur
-        # o primeiro quadro é a CAPA do vídeo: o primeiro título já aparece inteiro, sem animação
-        k = 1.0 if t0 <= 0.05 else back(clamp((t - t0) / 0.3))
-        tam = TIT_TAM
-        tot, _, _ = self._cabe(d, [txt], tam, TIT_MAX)
-        if tot > TIT_MAX:
-            tam *= TIT_MAX / tot
-        self._texto(q, d, txt, CENTRO_X, TIT_Y, tam * max(0.05, k), BRANCO)
+        # o primeiro quadro é a CAPA do vídeo: o primeiro título já aparece inteiro, sem animação,
+        # maior, e quebrado em linhas por grupo de sentido (cada linha no maior tamanho que cabe)
+        capa = t0 <= 0.05
+        k = 1.0 if capa else back(clamp((t - t0) / 0.3))
+        base = TIT_TAM * (1.3 if capa else 1.0)
+        mede = lambda s: self._cabe(d, [s], base, TIT_MAX)[0] + 2 * max(3, int(base * 0.11))
+        linhas = [li.rstrip(".") or li for li in quebra(txt.split(), mede, TIT_MAX, 3 if capa else 2)]
+        tams = [min(base * 1.15, base * TIT_MAX / mede(li)) for li in linhas]
+        y = TIT_Y
+        for i, (li, tm) in enumerate(zip(linhas, tams)):
+            if i:
+                y += (tams[i - 1] + tm) * 0.56
+            cor = self.cor_destaque if capa and len(linhas) > 1 and i == len(linhas) - 1 else BRANCO
+            self._texto(q, d, li, CENTRO_X, y, tm * max(0.05, k), cor)
+        self._tit_baixo = y + tams[-1] * 0.6
 
     def legenda(self, q, d, t):
         b = next((c for c in self.blocos if c["s"] <= t < c["e"]), None)
+        leg_y = max(LEG_Y, getattr(self, "_tit_baixo", 0) + LEG_TAM * 0.8)   # nunca em cima do título
         if not b:
             return
         pal = [(_limpa(w["w"]), w) for w in b["words"]]
@@ -344,16 +402,23 @@ class Filme:
         if not pal:
             return
         tam = LEG_TAM
-        tot, ws, esp = self._cabe(d, [p for p, _ in pal], tam, LEG_MAX)
+        # o contorno engorda cada palavra pros dois lados: o espaço entre elas conta o contorno
+        def mede(tam):
+            _, ws, esp = self._cabe(d, [p for p, _ in pal], tam, LEG_MAX)
+            sw = max(3, int(tam * 0.11))
+            ws = [w + 2 * sw for w in ws]
+            esp = esp * 1.1
+            return sum(ws) + esp * (len(ws) - 1), ws, esp
+        tot, ws, esp = mede(tam)
         if tot > LEG_MAX:
             tam *= LEG_MAX / tot
-            tot, ws, esp = self._cabe(d, [p for p, _ in pal], tam, LEG_MAX)
+            tot, ws, esp = mede(tam)
         x = CENTRO_X - tot / 2
         entra = back(clamp((t - b["s"]) / 0.18))
         atual = max((i for i, (_, w) in enumerate(pal) if w["s"] - 0.03 <= t), default=0)
         for i, ((p, w), lw) in enumerate(zip(pal, ws)):
             cor = self.cor_destaque if i == atual else BRANCO      # só a palavra falada fica amarela
-            self._texto(q, d, p, x + lw / 2, LEG_Y + 30 * (1 - entra), tam, cor)
+            self._texto(q, d, p, x + lw / 2, leg_y + 30 * (1 - entra), tam, cor)
             x += lw + esp
 
     def final(self, q, img, t):
@@ -401,6 +466,7 @@ class Filme:
         q = Quadro(img)
         img = self.final(q, img, t)
         d = ImageDraw.Draw(img, "RGBA")
+        self._tit_baixo = 0
         self.titulo(q, d, t)
         if t < self.r.siga[0]:
             self.legenda(q, d, t)

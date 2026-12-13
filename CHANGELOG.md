@@ -2,6 +2,18 @@
 
 A versão é a data (ano.mês.dia). Antes de cada vídeo, rode `python atualizar.py` (na pasta da skill): ele compara com o GitHub e mostra o que mudou aqui.
 
+## 2026.12.13.8
+
+- Voz em inglês (ou outro idioma): a Kokoro lia sempre com pronúncia de português. Agora segue a `"lingua"` do roteiro e avisa se a voz escolhida for de outro idioma.
+- Busca de palavras-chave (`seo.py`): pesquisa no idioma e no país do roteiro (inglês = EUA), não mais sempre Brasil/português. Se a busca for bloqueada, avisa em vez de voltar vazia calada.
+- Capa: número fica com a palavra dele ("SALMO 23" / "DA SUA MANHÃ").
+- Nada trava: sem acesso ao Studio e sem prints (ou num teste), a análise de 48 h é pulada com um aviso de uma linha, sem parar pra perguntar; se a atualização falhar ou não tiver internet, avisa e segue com a versão daqui.
+- Legenda: as palavras não grudam mais ("Threeguys"). O contorno das letras comia o espaço entre elas; agora o espaço conta o contorno.
+- Capa (primeiro título): texto maior em até 3 linhas por grupo de sentido, nunca com número, artigo ou preposição sozinho no fim da linha; cada linha no maior tamanho que cabe.
+- Loop: o vídeo vai sempre até o fim da volta pro começo. Antes, se o áudio fosse mais curto (mix.wav velho), o fim era cortado e o vídeo não emendava; agora completa com silêncio e avisa pra rodar o sound.py de novo.
+- Depois de postar: pôr o vídeo na playlist do tema (no YouTube não é automático); a skill diz qual ou entrega nome e descrição de uma nova.
+- Postagem: título = gancho + o termo que as pessoas buscam; hashtags específicas do formato (nada de #shorts, #funny, #viral); tags só do que está no vídeo, com o tema em palavras de busca; responder sempre a pergunta de conteúdo alterado/IA (cartoon = Não; voz clonada de pessoa real ou cena realista = Sim).
+
 ## 2026.12.13.7
 
 - Canal do YouTube: arte do canal (foto, capa, marca d'água) no mesmo estilo dos vídeos; descrição, palavras-chave e tags falando do estilo real (tag que não bate conta como spam).
