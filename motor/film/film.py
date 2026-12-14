@@ -50,17 +50,25 @@ if FORMATO == "horizontal":
     CENTRO_X = W // 2
     TIT_Y, LEG_Y = 150, 930           # título no alto, legenda embaixo (deitado a imagem precisa do meio livre)
     TIT_TAM, TIT_MAX = 96, 1500
-    LEG_TAM, LEG_MAX = 84, 1600
-    CTA_Y, CTA_TAM, SIGA_Y, SIGA_MAX = 470, 170, 650, 1200
+    LEG_TAM, LEG_MAX, LEG_MIN = 84, 1600, 76
+    # palavra do comentário e "siga" no alto: o meio da imagem é do sujeito e dos rostos
+    CTA_Y, CTA_TAM, SIGA_Y, SIGA_MAX = 250, 170, 300, 1200
     SEGURA = (96, 54, 1824, 1026)     # 5% de margem
 else:
     W, H = 1080, 1920
-    CENTRO_X = 500                    # um pouco pra esquerda: a lateral direita é dos botões do app
+    CENTRO_X = 510                    # centro da zona segura (a lateral direita é dos botões do app)
     TIT_Y, LEG_Y = 450, 600
     TIT_TAM, TIT_MAX = 104, 740
-    LEG_TAM, LEG_MAX = 88, 760
-    CTA_Y, CTA_TAM, SIGA_Y, SIGA_MAX = 900, 190, 980, 840
-    SEGURA = (80, 300, 920, 1500)
+    # legenda nunca menor que LEG_MIN (~4,6% da altura): se não cabe numa linha, vai em 2
+    LEG_TAM, LEG_MAX, LEG_MIN = 100, 760, 88
+    # palavra do comentário e "siga" na faixa de cima, onde fica o texto: o meio e o terço
+    # de baixo da imagem são do sujeito e dos rostos (o cartão nunca tampa um rosto)
+    CTA_Y, CTA_TAM, SIGA_Y, SIGA_MAX = 430, 190, 540, 760
+    # zona segura que vale pro TikTok E pro YouTube Shorts ao mesmo tempo (a mais apertada das duas):
+    # topo 240 (barra de cima + corte 3:4 da capa no perfil), embaixo 500 (nome do perfil, descrição,
+    # música e título do Shorts), direita 180 (curtir, comentar, compartilhar), esquerda 120.
+    # Medidas do modelo oficial do TikTok (720x1280 escalado) e da interface do Shorts, dez/2026.
+    SEGURA = (120, 240, 900, 1420)
 
 
 def clamp(v, a=0.0, b=1.0):
@@ -109,6 +117,7 @@ class Quadro:
     def __init__(self, img):
         self.img = img
         self.textos = []
+        self.leg_tam = []    # tamanho da legenda (o medir.py confere o mínimo)
 
     def final(self):
         return self.img
@@ -173,7 +182,7 @@ class Roteiro:
         return cur
 
 
-def blocos(tl, max_pal=3, max_letras=18):
+def blocos(tl, max_pal=3, max_letras=14):
     """Legenda em pedaços de até 3 palavras; cada palavra guarda seu tempo (karaokê)."""
     out = []
     linhas = tl["lines"]
@@ -401,25 +410,42 @@ class Filme:
         pal = [(p, w) for p, w in pal if p]
         if not pal:
             return
-        tam = LEG_TAM
         # o contorno engorda cada palavra pros dois lados: o espaço entre elas conta o contorno
-        def mede(tam):
-            _, ws, esp = self._cabe(d, [p for p, _ in pal], tam, LEG_MAX)
+        def mede(ps, tam):
+            _, ws, esp = self._cabe(d, [p for p, _ in ps], tam, LEG_MAX)
             sw = max(3, int(tam * 0.11))
             ws = [w + 2 * sw for w in ws]
             esp = esp * 1.1
             return sum(ws) + esp * (len(ws) - 1), ws, esp
-        tot, ws, esp = mede(tam)
+        # cabe numa linha? senão diminui, mas nunca abaixo de LEG_MIN: passou disso, vai em 2 linhas
+        tam = LEG_TAM
+        tot = mede(pal, tam)[0]
         if tot > LEG_MAX:
             tam *= LEG_MAX / tot
-            tot, ws, esp = mede(tam)
-        x = CENTRO_X - tot / 2
+        linhas = [pal]
+        if tam < LEG_MIN and len(pal) > 1:
+            tam = LEG_TAM
+            corte = min(range(1, len(pal)), key=lambda i: max(mede(pal[:i], tam)[0], mede(pal[i:], tam)[0]))
+            linhas = [pal[:corte], pal[corte:]]
+            maior = max(mede(li, tam)[0] for li in linhas)
+            if maior > LEG_MAX:
+                tam *= LEG_MAX / maior
+        tam = max(tam, min(LEG_MIN, LEG_TAM))
+        q.leg_tam.append(tam)
         entra = back(clamp((t - b["s"]) / 0.18))
         atual = max((i for i, (_, w) in enumerate(pal) if w["s"] - 0.03 <= t), default=0)
-        for i, ((p, w), lw) in enumerate(zip(pal, ws)):
-            cor = self.cor_destaque if i == atual else BRANCO      # só a palavra falada fica amarela
-            self._texto(q, d, p, x + lw / 2, leg_y + 30 * (1 - entra), tam, cor)
-            x += lw + esp
+        n = 0
+        # deitado a legenda fica embaixo: a segunda linha sobe em vez de descer
+        y0 = leg_y - (len(linhas) - 1) * tam * 1.12 if FORMATO == "horizontal" else leg_y
+        for j, ps in enumerate(linhas):
+            tot, ws, esp = mede(ps, tam)
+            x = CENTRO_X - tot / 2
+            y = y0 + j * tam * 1.12
+            for (p, w), lw in zip(ps, ws):
+                cor = self.cor_destaque if n == atual else BRANCO      # só a palavra falada fica amarela
+                self._texto(q, d, p, x + lw / 2, y + 30 * (1 - entra), tam, cor)
+                x += lw + esp
+                n += 1
 
     def final(self, q, img, t):
         t0, palavra = self.r.cta
@@ -481,6 +507,7 @@ class Filme:
         a, b = self._monta(self.TE - 0.01), self._monta(0.0)
         q = Quadro(Image.blend(a.img, b.img, k))
         q.textos = a.textos if k < 0.5 else b.textos
+        q.leg_tam = a.leg_tam if k < 0.5 else b.leg_tam
         return q
 
     def quadro(self, t):

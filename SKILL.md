@@ -34,7 +34,11 @@ Isso é fixo. O **formato** (o que acontece no roteiro) muda conforme o pedido; 
 - **1 minuto** (57 a 63 s). O `medir.py` reprova fora disso. Nunca acelere a voz pra caber: corte ou acrescente uma frase.
 - **Imagem nova a cada 2-3,5 s**, sempre se mexendo. Nada parado.
 - **Título no alto** (2-4 palavras, branco com contorno) que muda a cada parte, e **legenda karaokê** com a palavra falada em amarelo.
-- **Texto sempre inteiro dentro da tela**: legenda de 1 a 3 palavras por vez (nunca a frase toda numa linha), centrada, e se não couber a letra diminui. Em pé: entre x 80 e 920, longe da lateral direita (botões do app). Deitado: 5% de margem em volta. O `film.py` já faz isso e o `medir.py` confere; **se for montar o vídeo com outro programa, siga a mesma regra** e olhe os quadros.
+- **Texto sempre inteiro dentro da tela**: legenda de 1 a 3 palavras por vez (nunca a frase toda numa linha), centrada. Deitado: 5% de margem em volta. O `film.py` já faz isso e o `medir.py` confere; **se for montar o vídeo com outro programa, siga as mesmas regras** e olhe os quadros.
+- **Zona segura do TikTok e do YouTube Shorts ao mesmo tempo (vale pra qualquer vídeo em pé):** todo texto (capa, título, legenda, cartões, palavra do comentário, "siga", faixas) fica entre **x 120 e 900** e **y 240 e 1420** num quadro de 1080x1920. Embaixo (último ~26%) ficam nome do perfil, descrição, música e o título do Shorts; na direita (~17%) ficam curtir, comentar, compartilhar; no alto, a barra do app e o corte 3:4 da capa no perfil. Nunca ponha texto ou faixa com escrita nessas áreas, nem "bem embaixo". Fundo e cenário podem ir até a borda; só o que é importante fica dentro. O `medir.py` confere todo texto desenhado.
+- **Legenda grande:** nunca menor que o mínimo do motor (~5% da altura em pé). Se o pedaço não cabe numa linha, vai em 2 linhas em vez de diminuir. Legenda miúda some na tela do celular. O `medir.py` confere ("legenda grande").
+- **Texto nunca em cima de rosto:** todo texto (título, legenda, palavra do comentário e o "siga" do fim) fica na faixa de cima, e as imagens deixam essa faixa livre: o `imagens.py` põe no prompt de toda cena "rostos e sujeito no meio, terço de cima com fundo limpo". Ao conferir cada imagem (Passo 4), reprove a que tiver rosto no terço de cima. No fim, olhe o quadro do AMÉM e do "siga": se tampar rosto, troque a imagem da última cena.
+- **Medir 100% antes de entregar:** com qualquer AJUSTAR, corrija e renderize de novo. Nunca entregue nem poste vídeo que não passou em todas as metas.
 - **Voz calma e com emoção** (sem pressa, com respiro), no ritmo do perfil de oração.
 - **Final**: uma palavra pra comentar (AMÉM / AMEN / AMÉN...) e "siga" curto, voltando pro primeiro quadro (loop).
 - **Sem pedir inscrição no meio.**
@@ -101,6 +105,7 @@ Quem gera, nesta ordem:
 - mão, dedo ou rosto deformado;
 - pessoa com rosto diferente da `ref`;
 - o principal fora do centro ou escondido atrás de onde ficam título e legenda;
+- rosto no terço de cima (ali ficam título, legenda, AMÉM e "siga") ou no último quarto de baixo (ali fica a interface do app);
 - na cena 1 (a capa): se não for a imagem mais bonita do vídeo, refaça até ser.
 Pros dois formatos, gere as imagens de cada um num projeto separado (copie a pasta e rode com `TELA=horizontal`): a imagem em pé cortada não fica boa deitada.
 

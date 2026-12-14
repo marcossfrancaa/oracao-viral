@@ -6,7 +6,9 @@ Metas (vêm dos vídeos que deram certo e das regras do YouTube/TikTok):
   - último quadro igual ao primeiro (loop)
   - capa: o primeiro quadro tem o título da capa e não é escuro; sai render/capa.png
     (deitado: também render/thumb.jpg 1280x720, menos de 2 MB)
-  - texto de interface dentro da zona segura (em pé: x 80..920, y 300..1500; deitado: 5% de margem)
+  - texto dentro da zona segura que vale pro TikTok E pro Shorts (em pé: x 120..900, y 240..1420;
+    deitado: 5% de margem): nada embaixo (nome, descrição, título do Shorts), nada na coluna dos botões
+  - legenda nunca menor que o mínimo (legenda pequena some no celular)
   - nada de "se inscreva" no meio; CTA de uma palavra só no fim
   - narração do começo ao fim, voz 15 dB acima do resto, volume no padrão de cada plataforma, sem buraco de silêncio > 1 s
   - voz: não apressada (palavras/s dentro do limite do nicho), com respiros, sem fala robótica (energia variando)
@@ -25,7 +27,7 @@ MOTOR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKILL = os.path.dirname(MOTOR)
 RAIZ = os.path.abspath(os.environ.get("PROJETO") or os.getcwd())   # pasta do vídeo (rode de dentro dela)
 sys.path.insert(0, os.path.join(MOTOR, "film"))
-from film import FORMATO, H, SEGURA, W, Filme  # noqa: E402
+from film import FORMATO, H, LEG_MIN, SEGURA, W, Filme  # noqa: E402
 
 PERFIS = os.path.join(SKILL, "referencias", "vozes.json")
 res = []
@@ -117,14 +119,19 @@ def main():
     ok(not longas, "troca de imagem", f"{len(cen)} cenas, a mais longa tem {max(c['t1'] - c['t0'] for c in cen[:-1]):.1f} s (máx 3,5)"
        + ("" if not longas else f"; longas: {longas}"))
 
-    # ---- zona segura (texto de interface)
-    fora = []
+    # ---- zona segura (texto de interface) e legenda grande o bastante
+    fora, leg = [], []
     for t in np.arange(0, r.TE, 0.25):
-        for x0, y0, x1, y1 in f.seek(t).textos:
+        q_ = f.seek(t)
+        for x0, y0, x1, y1 in q_.textos:
             if x0 < SEGURA[0] - 4 or x1 > SEGURA[2] + 4 or y0 < SEGURA[1] - 4 or y1 > SEGURA[3] + 4:
                 fora.append(round(t, 2))
                 break
-    ok(not fora, "zona segura", f"todo texto dentro ({FORMATO} {W}x{H})" if not fora else f"texto fora em {fora[:6]}")
+        leg += getattr(q_, "leg_tam", [])
+    ok(not fora, "zona segura", f"todo texto dentro ({FORMATO} {W}x{H}: x {SEGURA[0]}..{SEGURA[2]}, y {SEGURA[1]}..{SEGURA[3]})"
+       if not fora else f"texto fora em {fora[:6]} (embaixo e na direita ficam a interface do TikTok/Shorts)")
+    menor = min(leg) if leg else LEG_MIN
+    ok(menor >= LEG_MIN * 0.99, "legenda grande", f"menor legenda {menor:.0f} (mín {LEG_MIN})")
 
     # ---- CTA
     txt = [l["caption"].lower() for l in tl["lines"]]

@@ -40,6 +40,10 @@ sys.path.insert(0, os.path.join(MOTOR, "film"))
 from film import FORMATO, H, W  # noqa: E402  (em pé ou deitado, igual ao vídeo)
 DEITADO = FORMATO == "horizontal"
 NEGATIVO = "no text, no letters, no words, no watermark, no logos, no captions, no frames, no borders"
+# composição que vale pra qualquer cena: o texto do vídeo (título, legenda, palavra do comentário, "siga")
+# fica na faixa de cima; rosto ou sujeito ali fica tampado. E a faixa de baixo é da interface do app.
+COMPOSICAO = ("faces and the main subject placed in the middle of the frame, the top third is clean simple "
+              "background with no faces and no important details")
 
 
 def carregar_env():
@@ -61,6 +65,7 @@ def montar(c, cfg):
             partes.append(desc.strip().rstrip("."))
     if cfg.get("estilo"):
         partes.append(cfg["estilo"].strip().rstrip("."))
+    partes.append(COMPOSICAO)
     partes.append(NEGATIVO)
     return ". ".join(partes) + "."
 

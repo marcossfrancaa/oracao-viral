@@ -28,7 +28,7 @@ Referência: os canais de oração que mais crescem usam fotos cinematográficas
 2. Zero texto, letra, marca d'água ou logo?
 3. Mãos e rostos normais (5 dedos, olhos alinhados)?
 4. Mesmo rosto da `ref`?
-5. Principal no centro, fora da faixa do título/legenda e longe da borda direita?
+5. Principal e rostos no meio da imagem: nada importante no terço de cima (texto do vídeo), no último quarto de baixo (interface do TikTok/Shorts) nem na borda direita (botões)?
 6. Mesma luz e cor das outras cenas?
 Qualquer "não": `python ../../motor/tools/imagens.py --so <id>` e confira de novo.
 
