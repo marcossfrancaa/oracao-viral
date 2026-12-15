@@ -135,6 +135,7 @@ Só entregue com tudo OK.
 ## Passo 6: postagem com SEO (todo vídeo)
 Siga `referencias/postagem-seo.md`:
 - Pesquise: `python ../../motor/tools/seo.py "termo" --pais BR --idioma pt` (no idioma e país de cada público). Mostra o que as pessoas digitam na busca e, com `YOUTUBE_API_KEY`, as tags dos vídeos que bombam.
+- **Título e capa modelados dos virais:** pegue os títulos e as capas dos virais da pesquisa, veja a emoção e o molde que fazem clicar e escreva o nosso com o mesmo sentido e gatilho, com palavras nossas; nunca cópia (`referencias/postagem-seo.md`).
 - Título com a palavra-chave no começo + curiosidade (um por plataforma), descrição com SEO, 10 a 15 tags do YouTube pesquisadas e **no máximo 5 hashtags** (no YouTube: 1 ou 2 fixas do nicho + 1 que muda a cada vídeo), todas específicas do formato (nada de #shorts, #funny, #viral). Título = gancho + o termo que as pessoas buscam. Tags só do que está no vídeo. Pergunta de conteúdo alterado/sintético: **Não** por padrão; **Sim** só quando o vídeo parece real. Imagem ilustrativa ou estilizada é Não; cena fotorrealista que passe por real é Sim (seção 7 do `postagem-seo.md`). Nada repetido do vídeo anterior.
 - Use o que o Passo 0,5 mostrou: o tipo de título e de capa que teve mais cliques, e o horário em que aquele público mais assiste (YouTube Studio > Público > "Quando seus espectadores estão no YouTube").
 - Capa: `render/capa.png` (o primeiro quadro); deitado, suba `render/thumb.jpg` como miniatura.

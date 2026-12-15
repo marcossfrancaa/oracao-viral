@@ -2,6 +2,9 @@
 
 A versão é a data (ano.mês.dia). Antes de cada vídeo, rode `python atualizar.py` (na pasta da skill): ele compara com o GitHub e mostra o que mudou aqui.
 
+## 2026.12.15.2
+- **Título e capa modelados dos virais:** antes de escrever o título, pegar os títulos e as capas dos virais da pesquisa, anotar a emoção e o molde que fazem clicar e escrever o nosso com o mesmo sentido e gatilho, com palavras nossas. Nunca cópia: nem o título com uma palavra trocada, nem 4 palavras seguidas iguais, nem a mesma capa. IA pode gerar versões a partir do molde, nunca "reescreva este título". Em `referencias/postagem-seo.md` e no Passo 6.
+
 ## 2026.12.15.1
 - **Subnicho validado antes do canal:** canal novo (ou mudança de nicho) escolhe um subnicho estreito (ex.: "oração da manhã", "salmos pra dormir") e só segue se tiver pelo menos 3 vídeos de canais sem o criador aparecendo, com 1 milhão de views ou mais no último ano. Seção 0 nova em `referencias/canal-youtube.md`.
 - **Outlier só de canal parecido:** vídeo em que o pregador ou criador aparece e é conhecido não conta como prova de tema. Passo 1 e `pesquisa-outliers.md`.
