@@ -2,6 +2,12 @@
 
 A versão é a data (ano.mês.dia). Antes de cada vídeo, rode `python atualizar.py` (na pasta da skill): ele compara com o GitHub e mostra o que mudou aqui.
 
+## 2026.12.15.1
+- **Subnicho validado antes do canal:** canal novo (ou mudança de nicho) escolhe um subnicho estreito (ex.: "oração da manhã", "salmos pra dormir") e só segue se tiver pelo menos 3 vídeos de canais sem o criador aparecendo, com 1 milhão de views ou mais no último ano. Seção 0 nova em `referencias/canal-youtube.md`.
+- **Outlier só de canal parecido:** vídeo em que o pregador ou criador aparece e é conhecido não conta como prova de tema. Passo 1 e `pesquisa-outliers.md`.
+- **Transcrição do vencedor:** ler a transcrição dos melhores pra marcar em que segundo entra cada parte e copiar o ritmo, nunca o texto.
+- **Meta de 30 vídeos e seguir a onda:** não trocar de nicho antes de uns 30 vídeos; quando um pega, os próximos 3 a 5 no mesmo assunto. Passo 0,5 e `canal-youtube.md`.
+
 ## 2026.12.14.1
 - **Zona segura única pro TikTok e o YouTube Shorts:** todo texto em pé fica entre x 120..900 e y 240..1420 (antes x 80..920, y 300..1500, que deixava texto na faixa do título do Shorts e na coluna dos botões). Medidas do modelo oficial do TikTok e da interface do Shorts; vale a mais apertada das duas. O `medir.py` confere a zona nova.
 - **Legenda grande:** legenda em pé com letra 100 e mínimo 88 (deitado 84 e mínimo 76), pedaços de até 14 letras; se não cabe numa linha, vai em 2 linhas em vez de diminuir. Nova meta "legenda grande" no `medir.py`.
